@@ -1,0 +1,11 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<% String pageTitle = "A small store. A simple idea."; String activePage = "about"; %>
+<%@ include file="WEB-INF/includes/header.jspf" %>
+<main id="main-content">
+  <div class="container"><div class="breadcrumb"><a href="index.jsp">Home</a><span>/</span><span>Our story</span></div></div>
+  <section class="container about-hero"><div><p class="eyebrow">HELLO. WE'RE SOLE.</p><h1>For wherever<br>life takes <em>you.</em></h1><p>Not every day needs a big plan.<br>But every day deserves a great pair of shoes.</p></div><div class="about-image"><img src="assets/images/everyday-tan.jpg" alt="Warm ochre sneakers laid on golden fabric" width="1200" height="1500"><span class="about-sticker">GOOD<br>FROM THE<br>GROUND UP.</span></div></section>
+  <section class="container section about-statement"><p class="eyebrow">THE IDEA BEHIND THE EDIT</p><div><h2>Less searching.<br>More stepping out.</h2><p>SOLE is a concept shoe store built around a simple thought: your favorite shoes are the ones you actually live in. The pair by the front door. The one you pack first. The one that feels like you.</p><p>Our collection brings sporty silhouettes, familiar court classics, and easygoing everyday styles into one place. A little personality, plenty of versatility, and something for the way you move.</p></div></section>
+  <section class="values-band"><div class="container values-grid"><article><span class="value-icon" aria-hidden="true">✳</span><h2>Everyday, elevated.</h2><p>Familiar shapes with a fresh point of view. Shoes that make an ordinary outfit feel like your own.</p></article><article><span class="value-icon" aria-hidden="true">◎</span><h2>A considered edit.</h2><p>A small collection with room for different moods, different plans, and different kinds of days.</p></article><article><span class="value-icon" aria-hidden="true">≈</span><h2>Your own pace.</h2><p>No rules on how to wear them. Dress them up, wear them out, and make a few memories along the way.</p></article></div></section>
+  <section class="container section centered-cta"><p class="eyebrow">LET'S FIND YOUR NEXT FAVORITE</p><h2>Every great day<br>starts somewhere.</h2><a href="shop.jsp" class="button">Start with a good pair</a></section>
+</main>
+<%@ include file="WEB-INF/includes/footer.jspf" %>

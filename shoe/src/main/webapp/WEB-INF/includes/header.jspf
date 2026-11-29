@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SOLE — a considered edit of sneakers and everyday shoes. Discover your next favorite pair.">
+  <meta name="theme-color" content="#173d31">
+  <title><%= pageTitle %> | SOLE Shoe Store</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/store.js" defer></script>
+</head>
+<body data-page="<%= activePage %>">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="announcement"><span>A little comfort. A lot of possibility.</span><span>Free shipping on orders ₹5,000+</span></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.jsp" aria-label="SOLE home">sole<span>.</span></a>
+    <button class="menu-toggle icon-button" type="button" aria-label="Open menu" aria-controls="main-nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="shop.jsp" <%= "shop".equals(activePage) || "product".equals(activePage) ? "aria-current=\"page\"" : "" %>>Shop all</a>
+      <a href="shop.jsp?edit=new">New arrivals <span class="nav-new">NEW</span></a>
+      <a href="about.jsp" <%= "about".equals(activePage) ? "aria-current=\"page\"" : "" %>>Our story</a>
+      <a href="contact.jsp" <%= "contact".equals(activePage) ? "aria-current=\"page\"" : "" %>>Get in touch</a>
+    </nav>
+    <a class="bag-link" href="cart.jsp" <%= "cart".equals(activePage) ? "aria-current=\"page\"" : "" %>><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Bag</span><span class="bag-count" data-cart-count>0</span></a>
+  </div>
+</header>
+<noscript><div class="notice container">Enable JavaScript to browse the product collection and use the shopping bag.</div></noscript>

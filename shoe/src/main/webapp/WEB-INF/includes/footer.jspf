@@ -1,0 +1,7 @@
+<footer class="site-footer">
+  <div class="container footer-main"><div class="footer-brand"><a class="brand" href="index.jsp" aria-label="SOLE home">sole<span>.</span></a><p>Good shoes. Great days.<br>Find your everyday extraordinary.</p></div><div><h2>Find your pair</h2><a href="shop.jsp">All shoes</a><a href="shop.jsp?category=running">Running</a><a href="shop.jsp?category=everyday">Everyday</a><a href="shop.jsp?category=court">Court classics</a></div><div><h2>A little help</h2><a href="contact.jsp#size-guide">Size guide</a><a href="contact.jsp#shipping">Shipping &amp; returns</a><a href="contact.jsp">Get in touch</a><a href="cart.jsp">Your bag</a></div><div class="footer-note"><h2>Walk your own way.</h2><p>A considered collection.<br>A fresh pair of possibilities.</p><a class="text-link" href="about.jsp">Our story</a></div></div>
+  <div class="container footer-bottom"><span>&copy; <%= java.time.Year.now().getValue() %> SOLE Shoe Store</span><span>Demo store · Illustrative products, prices &amp; policies. No real orders.</span></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
