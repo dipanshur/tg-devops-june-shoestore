@@ -20,27 +20,42 @@ Prerequisites: **JDK 8 or newer** and **Maven 3.6.3 or newer**, with `JAVA_HOME`
 From the containing `tg-devops-june` workspace:
 
 ```powershell
-mvn -f .\tg-devops-june-shoestore\shoe\pom.xml clean package
+mvn -f .\tg-devops-june-shoestore\pom.xml clean package
 ```
 
 Or, from this repository:
 
 ```powershell
-cd shoe
 mvn clean package
 ```
 
 The output is:
 
 ```text
-shoe/target/shoe.war
+target/shoe.war
 ```
 
 Maven's `package` phase creates the archive because the POM uses `<packaging>war</packaging>`; `<finalName>shoe</finalName>` keeps the output name stable. See the [Apache Maven WAR Plugin documentation](https://maven.apache.org/plugins/maven-war-plugin/usage.html).
 
+## Jenkins build configuration
+
+The POM is at the repository root. For the existing Maven-project job, use:
+
+| Setting | Value |
+| --- | --- |
+| Root POM | `pom.xml` |
+| Goals and options | `clean package` |
+| WAR / SSH source file | `target/shoe.war` |
+
+If the build fails inside `Maven35Launcher` with `EntryListAdapter` / `UnsupportedOperationException` before Maven runs any build phases, the stack trace points to the Jenkins Maven integration launcher. Changing application dependencies will not repair that launcher.
+
+Create a dedicated Maven installation under **Manage Jenkins > Tools > Maven installations**, named `Maven-3.9.16`, with automatic installation pinned to **3.9.16**. Select it in this job's **Configure > Build > Maven Version** field and rebuild. This keeps the tool change scoped to this job. Jenkins reports Maven 3.9.16 working around a related launcher incompatibility in [JENKINS-76582](https://issues.jenkins.io/browse/JENKINS-76582). The supplied log does not print the exact version behind its existing `M-11` tool name.
+
+The project has been rebuilt successfully from the repository root locally. Jenkins tool settings must be applied on the Jenkins server; repository edits do not change them.
+
 ## Run in Tomcat
 
-Deploy `shoe/target/shoe.war` into the `webapps` directory of a JSP-capable Tomcat installation, then start Tomcat. With its default port, open:
+Deploy `target/shoe.war` into the `webapps` directory of a JSP-capable Tomcat installation, then start Tomcat. With its default port, open:
 
 ```text
 http://localhost:8080/shoe/
@@ -51,7 +66,7 @@ These pages use standard JSP features without Java servlet imports or third-part
 ## Project layout
 
 ```text
-shoe/
+tg-devops-june-shoestore/
   pom.xml
   src/main/webapp/
     index.jsp, shop.jsp, product.jsp, cart.jsp, about.jsp, contact.jsp
