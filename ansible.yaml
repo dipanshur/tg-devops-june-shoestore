@@ -1,0 +1,6 @@
+---
+- name: Deploy war file to tomcat server
+  hosts: env_Dev
+  tasks: 
+    - name: Create containers inside remote machines
+      shell: docker run -d --name shoe_container -p 1234:8080 dipanshur/shoe-image:1:0
